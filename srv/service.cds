@@ -5,6 +5,18 @@ using { RiskManagement as my } from '../db/schema.cds';
 @path : '/service/RiskManagementService'
 service RiskManagementService
 {
+    annotate Mitigations with @restrict :
+    [
+        { grant : [ '*' ], to : [ 'RiskManager' ] },
+        { grant : [ 'READ' ], to : [ 'RiskViewer' ] }
+    ];
+
+    annotate Risks with @restrict :
+    [
+        { grant : [ '*' ], to : [ 'RiskManager' ] },
+        { grant : [ 'READ' ], to : [ 'RiskViewer' ] }
+    ];
+
     @cds.redirection.target
     @odata.draft.enabled
     entity Risks as
@@ -89,5 +101,7 @@ service RiskManagementService
 
 annotate RiskManagementService with @requires :
 [
-    'authenticated-user'
+    'authenticated-user',
+    'RiskViewer',
+    'RiskManager'
 ];
